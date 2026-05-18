@@ -528,3 +528,205 @@ td.notes-cell {
     width: 100%;
   }
 }
+
+@media (max-width: 640px) {
+  body {
+    background: #f6f9fb;
+  }
+
+  .app-shell {
+    width: 100%;
+    padding: 8px 10px calc(112px + env(safe-area-inset-bottom));
+  }
+
+  .topbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 4px 10px;
+  }
+
+  .brand-lockup {
+    gap: 10px;
+  }
+
+  .brand-logo {
+    width: 64px;
+  }
+
+  .eyebrow {
+    font-size: 0.66rem;
+    line-height: 1.1;
+  }
+
+  h1 {
+    font-size: 1.24rem;
+    line-height: 1.15;
+  }
+
+  .status-pill {
+    padding: 7px 10px;
+    font-size: 0.78rem;
+    box-shadow: none;
+  }
+
+  .tabs {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    max-width: none;
+    padding: 4px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 8px 24px rgba(18, 60, 105, 0.09);
+  }
+
+  .tab {
+    min-height: 38px;
+    padding: 0 6px;
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+
+  main {
+    margin-top: 12px;
+  }
+
+  .workspace-grid {
+    gap: 12px;
+  }
+
+  .panel {
+    border-left: 0;
+    border-right: 0;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 16px 14px;
+  }
+
+  .form-panel {
+    gap: 12px;
+  }
+
+  .section-heading {
+    display: grid;
+    gap: 5px;
+    margin-bottom: 14px;
+  }
+
+  .section-heading span {
+    font-size: 0.82rem;
+  }
+
+  label {
+    gap: 5px;
+    font-size: 0.8rem;
+  }
+
+  input,
+  select,
+  textarea {
+    min-height: 42px;
+    border-radius: 6px;
+    padding: 9px 10px;
+    font-size: 16px;
+  }
+
+  textarea {
+    min-height: 68px;
+  }
+
+  .mobile-pair,
+  .compact,
+  .profit-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .result-stack {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .metric-row {
+    min-height: 116px;
+    padding: 11px;
+  }
+
+  .metric-row span {
+    font-size: 0.78rem;
+  }
+
+  .metric-row strong {
+    font-size: 1.02rem;
+  }
+
+  .metric-values {
+    gap: 7px;
+  }
+
+  .metric-values small {
+    font-size: 0.72rem;
+  }
+
+  .profit-note {
+    min-height: 42px;
+    font-size: 0.78rem;
+    line-height: 1.35;
+  }
+
+  .form-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 12;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 86px;
+    gap: 8px;
+    margin: 2px -14px -16px;
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+  }
+
+  .form-actions .primary-btn,
+  .form-actions .ghost-btn {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  table {
+    min-width: 980px;
+  }
+
+  th,
+  td {
+    padding: 10px;
+    font-size: 0.86rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .brand-logo {
+    width: 56px;
+  }
+
+  h1 {
+    font-size: 1.08rem;
+  }
+
+  .eyebrow {
+    font-size: 0.58rem;
+  }
+
+  .mobile-pair,
+  .compact,
+  .profit-controls,
+  .result-stack {
+    gap: 8px;
+  }
+}

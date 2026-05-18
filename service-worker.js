@@ -1,4 +1,4 @@
-var CACHE_NAME = "tobacco-trade-quote-app-v7";
+var CACHE_NAME = "tobacco-trade-quote-app-v8";
 var ASSETS = [
   "./",
   "index.html",
