@@ -1,0 +1,17 @@
+{
+  "name": "中英烟草报价系统",
+  "short_name": "中英烟草",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#f7fafc",
+  "theme_color": "#123c69",
+  "description": "CHINA BRITAIN TOBACCO LTD 报价换算与 SKU 历史价格追溯工具。",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

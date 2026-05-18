@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#123c69">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="中英烟草">
+    <title>中英烟草报价系统</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand-lockup">
+          <img class="brand-logo" src="cbt-logo.svg" alt="CBT">
+          <div>
+            <p class="eyebrow">CHINA BRITAIN TOBACCO LTD</p>
+            <h1>中英烟草报价系统</h1>
+          </div>
+        </div>
+        <div class="status-pill" id="storageStatus">本机保存</div>
+      </header>
+
+      <nav class="tabs" aria-label="主要功能">
+        <button class="tab is-active" data-view="calculator" type="button">报价换算</button>
+        <button class="tab" data-view="history" type="button">SKU 历史</button>
+        <button class="tab" data-view="rates" type="button">汇率维护</button>
+      </nav>
+
+      <main>
+        <section class="view is-active" id="view-calculator">
+          <div class="workspace-grid">
+            <form class="panel form-panel" id="quoteForm">
+              <div class="section-heading">
+                <h2>报价录入</h2>
+                <span>件价 -> 条价 -> 20尺整柜</span>
+              </div>
+
+              <label>
+                <span>SKU</span>
+                <input id="skuInput" name="sku" type="text" autocomplete="off" placeholder="例如 Marlboro Gold King Size" required>
+              </label>
+
+              <div class="two-col">
+                <label>
+                  <span>厂家 / 供应商</span>
+                  <input id="supplierInput" name="supplier" type="text" autocomplete="off" placeholder="可选">
+                </label>
+                <label>
+                  <span>报价日期</span>
+                  <input id="dateInput" name="date" type="date" required>
+                </label>
+              </div>
+
+              <div class="two-col">
+                <label>
+                  <span>一件进价</span>
+                  <input id="casePriceInput" name="casePrice" type="text" inputmode="decimal" placeholder="0.00" required>
+                </label>
+                <label>
+                  <span>报价币种</span>
+                  <select id="currencyInput" name="currency"></select>
+                </label>
+              </div>
+
+              <div class="two-col">
+                <label>
+                  <span>毛利率 %</span>
+                  <input id="marginRateInput" name="marginRate" type="text" inputmode="decimal" value="15" required>
+                </label>
+                <label>
+                  <span>一件销售价</span>
+                  <input id="salePriceInput" name="salePrice" type="text" inputmode="decimal" placeholder="自动计算">
+                </label>
+              </div>
+
+              <div class="two-col compact">
+                <label>
+                  <span>每件条数</span>
+                  <input id="stripsPerCaseInput" name="stripsPerCase" type="text" inputmode="numeric" value="50" required>
+                </label>
+                <label>
+                  <span>20尺柜件数</span>
+                  <input id="casesPerContainerInput" name="casesPerContainer" type="text" inputmode="numeric" value="1000" required>
+                </label>
+              </div>
+
+              <label>
+                <span>备注</span>
+                <textarea id="notesInput" name="notes" rows="3" placeholder="付款条件、目的港、有效期等"></textarea>
+              </label>
+
+              <div class="action-row">
+                <button class="primary-btn" type="submit">保存历史价格</button>
+                <button class="ghost-btn" id="clearFormBtn" type="button">清空</button>
+              </div>
+            </form>
+
+            <section class="panel result-panel" aria-live="polite">
+              <div class="section-heading">
+                <h2>换算结果</h2>
+                <span id="quoteSummary">等待输入报价</span>
+              </div>
+
+              <div class="result-stack">
+                <div class="metric-row">
+                  <span>一件 USD</span>
+                  <div class="metric-values" id="casePricePrimary">
+                    <div><small>进价</small><strong>-</strong></div>
+                    <div><small>售价</small><strong>-</strong></div>
+                  </div>
+                </div>
+                <div class="metric-row">
+                  <span>一条 USD</span>
+                  <div class="metric-values" id="stripPricePrimary">
+                    <div><small>进价</small><strong>-</strong></div>
+                    <div><small>售价</small><strong>-</strong></div>
+                  </div>
+                </div>
+                <div class="metric-row">
+                  <span>20尺整柜 USD</span>
+                  <div class="metric-values" id="containerPricePrimary">
+                    <div><small>进价</small><strong>-</strong></div>
+                    <div><small>售价</small><strong>-</strong></div>
+                  </div>
+                </div>
+                <div class="metric-row profit-metric">
+                  <span>总利润</span>
+                  <div class="metric-values" id="totalProfitPrimary">
+                    <div><small>USD</small><strong>-</strong></div>
+                    <div><small>CNY</small><strong>-</strong></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="profit-controls">
+                <label>
+                  <span>利润测算件数</span>
+                  <input id="profitCasesInput" name="profitCases" type="text" inputmode="numeric" value="1000">
+                </label>
+                <div class="profit-note" id="profitNote">单件利润 -</div>
+              </div>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>币种</th>
+                      <th>一件进价</th>
+                      <th>一件销售价</th>
+                      <th>一条进价</th>
+                      <th>一条销售价</th>
+                      <th>整柜进价</th>
+                      <th>整柜销售价</th>
+                      <th>总利润</th>
+                    </tr>
+                  </thead>
+                  <tbody id="conversionTable"></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="view-history">
+          <section class="panel">
+            <div class="section-heading">
+              <h2>价格追溯</h2>
+              <span id="historyCount">0 条记录</span>
+            </div>
+
+            <div class="filters">
+              <label>
+                <span>搜索 SKU / 厂家</span>
+                <input id="historySearch" type="search" autocomplete="off" placeholder="输入关键词">
+              </label>
+              <label>
+                <span>月份</span>
+                <input id="monthFilter" type="month">
+              </label>
+              <label>
+                <span>显示币种</span>
+                <select id="historyCurrency"></select>
+              </label>
+            </div>
+
+            <div class="insights" id="historyInsights"></div>
+
+            <div class="table-wrap history-table">
+              <table>
+                <thead>
+                  <tr>
+                    <th>日期</th>
+                    <th>SKU</th>
+                    <th>厂家</th>
+                    <th>进价</th>
+                    <th>销售价</th>
+                    <th>毛利率</th>
+                    <th>条进价</th>
+                    <th>条售价</th>
+                    <th>整柜进价</th>
+                    <th>整柜售价</th>
+                    <th>备注</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="historyTable"></tbody>
+              </table>
+            </div>
+
+            <div class="action-row split">
+              <button class="ghost-btn" id="exportCsvBtn" type="button">导出 CSV</button>
+              <button class="ghost-btn danger" id="clearHistoryBtn" type="button">清空历史</button>
+            </div>
+          </section>
+        </section>
+
+        <section class="view" id="view-rates">
+          <section class="panel">
+            <div class="section-heading">
+              <h2>汇率维护</h2>
+              <span>以 1 USD 为基准</span>
+            </div>
+
+            <div class="rate-grid" id="ratesGrid"></div>
+
+            <form class="add-currency" id="addCurrencyForm">
+              <label>
+                <span>新增币种代码</span>
+                <input id="newCurrencyCode" type="text" maxlength="3" autocomplete="off" placeholder="EUR">
+              </label>
+              <label>
+                <span>每 1 USD 可兑换</span>
+                <input id="newCurrencyRate" type="text" inputmode="decimal" placeholder="0.92">
+              </label>
+              <button class="primary-btn" type="submit">新增</button>
+            </form>
+
+            <p class="note">汇率是手动维护值，适合报价测算和历史追溯。正式成交前请按银行或财务确认汇率复核。</p>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <template id="rateRowTemplate">
+      <div class="rate-row">
+        <label>
+          <span class="currency-code"></span>
+          <input class="rate-input" type="text" inputmode="decimal">
+        </label>
+        <button class="icon-btn remove-rate" type="button" aria-label="删除币种">×</button>
+      </div>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
